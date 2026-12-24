@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="{{ '/assets/icone.png' | relative_url }}">
 <link rel="alternate" type="application/atom+xml" title="Unreleased Nights" href="{{ '/feed.xml' | relative_url }}">
 <link rel="preload" href="{{ '/assets/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body{% if page.url == '/' %} class="accueil"{% endif %}>
 <a class="saut" href="#contenu">Aller au contenu</a>
@@ -38,12 +38,11 @@
 </main>
 <footer class="pied">
 <div class="pied-haut">
-<p class="devise">For the love of the electronic culture.</p>
+<div class="pied-marque">{% include logo.html %}<p class="devise">For the love of the electronic culture.</p></div>
 <nav aria-label="Rubriques, pied de page">{% for r in site.rubriques %}{% capture u %}/rubrique/{{ r.slug }}/{% endcapture %}<a href="{{ u | relative_url }}">{{ r.nom }}</a>{% endfor %}</nav>
 <nav aria-label="Le média"><a href="{{ '/infos/' | relative_url }}">Infos</a><a href="{{ '/agenda/' | relative_url }}">Agenda</a><a href="{{ '/articles/' | relative_url }}">Tous les articles</a><a href="{{ '/a-propos/' | relative_url }}">À propos</a><a href="{{ '/contact/' | relative_url }}">Contact</a></nav>
 <nav aria-label="Suivre"><a href="https://instagram.com/unreleasednights" rel="me noopener" target="_blank">Instagram</a><a href="{{ '/feed.xml' | relative_url }}">Flux RSS</a><a href="{{ '/mentions-legales/' | relative_url }}">Mentions légales</a></nav>
 </div>
-{% include logo.html %}
 </footer>
 <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </body>
