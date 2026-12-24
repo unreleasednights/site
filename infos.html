@@ -1,8 +1,0 @@
----
-layout: default
-title: Infos
-permalink: /infos/
----
-<p class="lede">Infos</p>
-{% assign infos = site.infos | sort: "date" | reverse %}
-{% if infos.size > 0 %}{% include infos.html liste=infos max=200 %}{% else %}<p class="vide">Les premières infos arrivent.</p>{% endif %}
