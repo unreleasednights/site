@@ -6,7 +6,7 @@ layout: default
 <h1>{{ page.title | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</h1>
 <p class="art-chapo">{{ page.chapo | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</p>
 {% assign mots = content | strip_html | number_of_words | plus: 100 | divided_by: 200 %}{% if mots < 1 %}{% assign mots = 1 %}{% endif %}
-<p class="meta"><a href="{{ page.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ page.rubrique | escape }}</a>, {% include date.html d=page.date %}. Par {{ page.auteur | default: "Hatem Soufy" | escape }}. {{ mots }} min de lecture.</p>
+<p class="meta"><a href="{{ page.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ page.rubrique | escape }}</a>, {% include date.html d=page.date %}. Par {{ page.auteur | default: "S.H" | escape }}. {{ mots }} min de lecture.</p>
 </header>
 <figure class="art-visuel">{% include visuel.html a=page tot=true %}{% if page.cover_credit and page.cover_credit != "" %}<figcaption>{{ page.cover_credit | escape }}</figcaption>{% endif %}</figure>
 <div class="prose">
