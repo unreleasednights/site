@@ -1,0 +1,1 @@
+{%- if include.a.cover and include.a.cover != "" -%}<span class="visuel"><img src="{{ include.a.cover | relative_url }}" alt="{{ include.a.cover_alt | escape }}"{% unless include.tot %} loading="lazy"{% endunless %}></span>{%- else -%}<span class="visuel macaron" aria-hidden="true"><i><b>{% include num.html a=include.a %}</b></i></span>{%- endif -%}

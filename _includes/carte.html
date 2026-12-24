@@ -1,8 +1,1 @@
-{%- assign a = include.a -%}
-<a class="carte{% if include.une %} carte--une{% endif %}" href="{{ a.url | relative_url }}">
-{% if a.cover and a.cover != "" %}<div class="carte-ph"><img src="{{ a.cover | relative_url }}" alt="" loading="lazy"></div>{% else %}<div class="carte-ph carte-ph--vide"><img src="{{ '/img/wordmark-blanc.png' | relative_url }}" alt=""></div>{% endif %}
-<p class="carte-cat">{{ a.rubrique | escape }}</p>
-<h3 class="carte-titre">{{ a.title | escape }}</h3>
-{% if include.une %}<p class="carte-chapo">{{ a.chapo | escape }}</p>{% endif %}
-<p class="carte-meta">{% include date.html d=a.date %} — {% include minutes.html t=a.content %}</p>
-</a>
+<article class="carte"><a href="{{ include.a.url | relative_url }}">{% include visuel.html a=include.a %}<h3>{{ include.a.title | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</h3></a><p class="meta"><a href="{{ include.a.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ include.a.rubrique | escape }}</a>, {% include date.html d=include.a.date court=true %}</p></article>

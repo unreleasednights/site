@@ -1,0 +1,5 @@
+{%- assign limite = site.time | date: "%s" | minus: 86400 -%}{%- assign soirees = site.agenda | sort: "date" -%}
+<ol class="agenda"{% if include.max %} data-max="{{ include.max }}"{% endif %}>
+{% for e in soirees %}{% assign t = e.date | date: "%s" | plus: 0 %}{% if t >= limite %}<li data-date="{{ e.date | date: '%Y-%m-%d' }}"><time datetime="{{ e.date | date: '%Y-%m-%d' }}"><b>{{ e.date | date: "%-d" }}</b><span>{% include jour.html d=e.date %}<br>{% include date.html d=e.date court=true %}</span></time><div><h3>{% if e.lien and e.lien != "" %}<a href="{{ e.lien | escape }}" target="_blank" rel="noopener">{{ e.title | escape }}</a>{% else %}{{ e.title | escape }}{% endif %}</h3><p>{{ e.artistes | escape }}</p></div><p class="lieu">{{ e.lieu | escape }}{% if e.ville and e.ville != "" %}, {{ e.ville | escape }}{% endif %}</p></li>
+{% endif %}{% endfor %}</ol>
+<p class="vide" data-vide hidden>Aucune soirée annoncée pour le moment. <a href="mailto:contact@unreleasednights.com?subject=Agenda">Propose la tienne</a>.</p>
