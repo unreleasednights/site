@@ -1,0 +1,3 @@
+<ul class="infos">
+{% for i in include.liste limit: include.max %}<li><a href="{{ i.url | relative_url }}"><time datetime="{{ i.date | date: '%Y-%m-%dT%H:%M' }}">{% include date.html d=i.date %}</time><strong>{{ i.title | escape }}</strong></a></li>
+{% endfor %}</ul>

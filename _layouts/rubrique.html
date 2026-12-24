@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<p class="lede">{{ page.title | escape }}</p>
+{% assign liste = site.articles | sort: "date" | reverse %}{% if page.rubrique %}{% assign liste = liste | where: "rubrique", page.rubrique %}{% endif %}
+{% if liste.size > 0 %}<div class="grille">
+{% for a in liste %}{% include carte.html a=a %}
+{% endfor %}</div>{% else %}<p class="vide">Rien ici pour l’instant.</p>{% endif %}

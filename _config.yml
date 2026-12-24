@@ -1,0 +1,24 @@
+title: UNRELEASED NIGHTS
+description: "Un média sur la culture électronique : la scène, les artistes, les archives et l’héritage français."
+url: https://unreleasednights.com
+baseurl: ""
+lang: fr
+timezone: Europe/Paris
+future: true
+
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+  infos:
+    output: true
+    permalink: /infos/:name/
+
+defaults:
+  - scope: { path: "", type: articles }
+    values: { layout: article }
+  - scope: { path: "", type: infos }
+    values: { layout: info }
+
+# "articles" : anciennes pages faites à la main, remplacées par _articles
+exclude: [README.md, articles]

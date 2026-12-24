@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article>
+<header class="art-head">
+<h1>{{ page.title | escape }}</h1>
+<p class="art-meta"><a href="{{ page.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ page.rubrique | escape }}</a> — {% include date.html d=page.date long=true %} — {% include minutes.html t=content %} de lecture</p>
+</header>
+{% if page.cover and page.cover != "" %}<img class="art-cover" src="{{ page.cover | relative_url }}" alt="">{% else %}<div class="art-cover" style="height:0"></div>{% endif %}
+<div class="prose">{{ content }}</div>
+</article>

@@ -1,0 +1,1 @@
+{%- assign w = include.t | strip_html | number_of_words | plus: 100 | divided_by: 200 -%}{%- if w < 1 -%}{%- assign w = 1 -%}{%- endif -%}{{ w }} min

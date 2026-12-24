@@ -1,0 +1,8 @@
+{%- assign a = include.a -%}
+<a class="carte{% if include.une %} carte--une{% endif %}" href="{{ a.url | relative_url }}">
+{% if a.cover and a.cover != "" %}<div class="carte-ph"><img src="{{ a.cover | relative_url }}" alt="" loading="lazy"></div>{% else %}<div class="carte-ph carte-ph--vide"><img src="{{ '/img/wordmark-blanc.png' | relative_url }}" alt=""></div>{% endif %}
+<p class="carte-cat">{{ a.rubrique | escape }}</p>
+<h3 class="carte-titre">{{ a.title | escape }}</h3>
+{% if include.une %}<p class="carte-chapo">{{ a.chapo | escape }}</p>{% endif %}
+<p class="carte-meta">{% include date.html d=a.date %} — {% include minutes.html t=a.content %}</p>
+</a>

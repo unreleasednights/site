@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article>
+<header class="art-head">
+<h1>{{ page.title | escape }}</h1>
+<p class="art-meta"><a href="{{ '/infos/' | relative_url }}">Infos</a> — {% include date.html d=page.date long=true %}</p>
+</header>
+{% if page.cover and page.cover != "" %}<img class="art-cover" src="{{ page.cover | relative_url }}" alt="">{% else %}<div class="art-cover" style="height:0"></div>{% endif %}
+<div class="prose">{{ content }}
+{% if page.source_url and page.source_url != "" %}<p class="info-source">Source : <a href="{{ page.source_url | escape }}" rel="noopener" target="_blank">{{ page.source_nom | default: page.source_url | escape }}</a></p>{% elsif page.source_nom and page.source_nom != "" %}<p class="info-source">Source : {{ page.source_nom | escape }}</p>{% endif %}
+</div>
+</article>
