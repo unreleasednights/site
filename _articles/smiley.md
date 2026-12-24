@@ -1,15 +1,16 @@
 ---
-title: "Le smiley a été dessiné pour une compagnie d'assurances"
+title: Le smiley a été dessiné pour une compagnie d'assurances
 date: 2026-12-20T09:00:00+01:00
 rubrique: Archives
-cover: /img/cov-smiley.png
-chapo: "Dix minutes de travail, quarante-cinq dollars, aucun dépôt de copyright. Vingt-cinq ans plus tard il devenait le drapeau de l'acid house."
+cover: /img/604575277_17936389095107762_5951502169217762144_n.jpg
+chapo: >-
+  Dix minutes de travail, quarante-cinq dollars, aucun dépôt de copyright.
+  Vingt-cinq ans plus tard il devenait le drapeau de l'acid house.
 sources:
-  - nom: "Smithsonian Magazine, « Who Really Invented the Smiley Face? »"
+  - nom: Smithsonian Magazine, « Who Really Invented the Smiley Face? »
     url: https://www.smithsonianmag.com/arts-culture/who-really-invented-the-smiley-face-2058483/
 published: true
 ---
-
 En **décembre 1963**, un graphiste de Worcester, dans le Massachusetts, reçoit une commande d’une compagnie d’assurances. **State Mutual Life Assurance** vient de fusionner avec un concurrent, l’ambiance interne est mauvaise, et la direction veut un visuel pour remonter le moral des employés. Des badges, du papier à lettres, des affiches.
 
 Le graphiste s’appelle **Harvey Ross Ball**. Il dessine un cercle jaune, deux ovales, une courbe. L’affaire lui prend **une dizaine de minutes**. Il est payé **45 dollars**.
