@@ -1,0 +1,7 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr"><title>Unreleased Nights</title><subtitle>{{ site.description | xml_escape }}</subtitle><link href="{{ '/feed.xml' | absolute_url }}" rel="self"/><link href="{{ '/' | absolute_url }}"/><id>{{ '/' | absolute_url }}</id><updated>{{ site.time | date_to_xmlschema }}</updated><author><name>Unreleased Nights</name></author>
+{% assign tout = site.articles | concat: site.infos | sort: "date" | reverse %}{% for a in tout limit: 30 %}<entry><title>{{ a.title | xml_escape }}</title><link href="{{ a.url | absolute_url }}"/><id>{{ a.url | absolute_url }}</id><updated>{{ a.date | date_to_xmlschema }}</updated><summary>{{ a.chapo | default: a.title | xml_escape }}</summary><content type="html">{{ a.content | markdownify | xml_escape }}</content></entry>
+{% endfor %}</feed>

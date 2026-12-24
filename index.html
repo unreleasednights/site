@@ -1,25 +1,15 @@
 ---
 layout: default
 ---
-<p class="lede">Un média sur la <b>culture électronique</b>. La scène, les artistes, les archives, et ce que la France y a laissé.</p>
-{% assign articles = site.articles | sort: "date" | reverse %}
-{% assign infos = site.infos | sort: "date" | reverse %}
-{% if articles.size > 0 %}<section class="une">
-<p class="eyebrow">À la une</p>
-{% include carte.html a=articles.first une=true %}
-</section>{% endif %}
-{% if infos.size > 0 %}<section class="rangee">
-<header class="rangee-tete"><h2>Infos</h2><a class="rangee-tout" href="{{ '/infos/' | relative_url }}">Tout voir</a></header>
-{% include infos.html liste=infos max=6 %}
-</section>{% endif %}
-{% if articles.size > 1 %}<section class="rangee">
-<header class="rangee-tete"><h2>Derniers articles</h2><a class="rangee-tout" href="{{ '/articles/' | relative_url }}">Tout voir</a></header>
-<div class="piste">
-{% for a in articles offset: 1 limit: 8 %}{% include carte.html a=a %}
-{% endfor %}</div>
-</section>{% endif %}
-<section class="appel">
-<h2>De nouveaux articles chaque semaine.</h2>
-<p>Les articles paraissent ici, et en format court sur Instagram.</p>
-<a class="bouton" href="https://instagram.com/unreleasednights" target="_blank" rel="noopener">Suivre @unreleasednights</a>
-</section>
+{% assign articles = site.articles | sort: "date" | reverse %}{% assign infos = site.infos | sort: "date" | reverse %}{% assign une = articles.first %}
+<h1 class="cache">Unreleased Nights, un média sur la culture électronique</h1>
+<div class="ouverture">
+{% if une %}<article class="une"><a href="{{ une.url | relative_url }}">{% include visuel.html a=une tot=true %}<h2>{{ une.title | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</h2></a><p class="une-chapo">{{ une.chapo | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</p><p class="meta"><a href="{{ une.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ une.rubrique | escape }}</a>, {% include date.html d=une.date %}</p></article>{% endif %}
+<section class="fil" aria-labelledby="t-infos"><h2 id="t-infos"><a href="{{ '/infos/' | relative_url }}">Infos</a></h2>
+{% if infos.size > 0 %}<ol>{% for i in infos limit: 7 %}<li><a href="{{ i.url | relative_url }}"><time datetime="{{ i.date | date: '%Y-%m-%dT%H:%M' }}">{% include date.html d=i.date court=true %}</time><span>{{ i.title | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</span></a></li>{% endfor %}</ol><p><a href="{{ '/infos/' | relative_url }}">Toutes les infos</a></p>{% else %}<p>Les premières infos arrivent. <a href="https://instagram.com/unreleasednights">Suis-nous sur Instagram</a> en attendant.</p>{% endif %}</section>
+</div>
+{% if articles.size > 1 %}<section class="bloc"><h2>Derniers articles</h2><div class="rangee">{% for a in articles offset: 1 limit: 6 %}{% include carte.html a=a %}
+{% endfor %}</div><p class="suite"><a href="{{ '/articles/' | relative_url }}">Tous les articles</a></p></section>{% endif %}
+<section class="bloc bloc--nuit"><h2>Où sortir</h2>{% include agenda.html max=5 %}<p class="suite"><a href="{{ '/agenda/' | relative_url }}">Tout l’agenda</a></p></section>
+<section class="bloc"><h2 class="cache">Les rubriques</h2><ul class="index">{% for r in site.rubriques %}{% capture u %}/rubrique/{{ r.slug }}/{% endcapture %}<li><a href="{{ u | relative_url }}"><b>{{ r.nom }}</b><span>{{ r.texte }}</span></a></li>{% endfor %}</ul></section>
+<section class="appel"><h2>T’y étais ? Montre-nous.</h2><p>Photos de soirée, flyers, tickets, cassettes. On cherche ce qui dort dans vos tiroirs et ceux de vos parents. Dis-nous le lieu, l’année et qui a pris la photo.</p><p><a class="bouton" href="mailto:contact@unreleasednights.com?subject=Une%20archive%20pour%20Unreleased%20Nights">Envoyer une archive</a></p></section>

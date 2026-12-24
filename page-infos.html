@@ -1,0 +1,9 @@
+---
+layout: default
+title: Infos
+permalink: /infos/
+chapo: L’actualité de la culture électronique, courte et sourcée.
+---
+<header class="page-tete"><h1>Infos</h1><p>{{ page.chapo }}</p></header>
+<div class="flux">{% assign infos = site.infos | sort: "date" | reverse %}{% assign jour = "" %}{% for i in infos limit: 80 %}{% assign d = i.date | date: "%Y-%m-%d" %}{% if d != jour %}{% assign jour = d %}<h2>{% include jour.html d=i.date %} {% include date.html d=i.date court=true %}</h2>{% endif %}{% include info.html i=i %}
+{% endfor %}{% if infos.size == 0 %}<p class="vide">Les premières infos arrivent. <a href="{{ '/articles/' | relative_url }}">Lis les articles</a> en attendant.</p>{% endif %}</div>

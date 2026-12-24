@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign tout = site.articles | concat: site.infos | sort: "date" | reverse %}{% for a in tout %}{"t":{{ a.title | jsonify }},"u":{{ a.url | relative_url | jsonify }},"r":{{ a.rubrique | default: "Infos" | jsonify }},"d":{% capture dd %}{% include date.html d=a.date %}{% endcapture %}{{ dd | jsonify }},"x":{{ a.content | markdownify | strip_html | normalize_whitespace | prepend: " " | prepend: a.chapo | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

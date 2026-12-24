@@ -1,18 +1,23 @@
-title: UNRELEASED NIGHTS
-description: "Un média sur la culture électronique : la scène, les artistes, les archives et l’héritage français."
+title: Unreleased Nights
+description: "Un média sur la culture électronique : la scène, les artistes, les disques, les archives et l’héritage français."
 url: https://unreleasednights.com
 baseurl: ""
 lang: fr
 timezone: Europe/Paris
 future: true
 
+rubriques:
+  - { nom: "Scène", slug: scene, texte: "Les clubs, les fêtes, les collectifs. Ce qui se passe maintenant." }
+  - { nom: "Artistes", slug: artistes, texte: "Des parcours, des portraits, des interviews." }
+  - { nom: "Disques", slug: disques, texte: "Un album ou un morceau, et ce qu’il raconte de son époque." }
+  - { nom: "Machines", slug: machines, texte: "Les boîtes à rythmes, les synthés et les accidents qui ont fait le son." }
+  - { nom: "Archives", slug: archives, texte: "Des images, des lois, des flyers, des histoires qu’on ne voit plus circuler." }
+  - { nom: "Héritage français", slug: heritage-francais, texte: "De la French Touch à ce qu’elle a laissé derrière elle." }
+
 collections:
-  articles:
-    output: true
-    permalink: /articles/:name/
-  infos:
-    output: true
-    permalink: /infos/:name/
+  articles: { output: true, permalink: "/articles/:name/" }
+  infos: { output: true, permalink: "/infos/:name/" }
+  agenda: { output: false }
 
 defaults:
   - scope: { path: "", type: articles }
@@ -20,5 +25,4 @@ defaults:
   - scope: { path: "", type: infos }
     values: { layout: info }
 
-# "articles" : anciennes pages faites à la main, remplacées par _articles
-exclude: [README.md, articles]
+exclude: [README.md]
