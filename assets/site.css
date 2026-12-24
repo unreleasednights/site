@@ -50,7 +50,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .index li:last-child a{border-bottom:1px solid var(--n)}.index b{font-weight:800;letter-spacing:-.05em;line-height:1.08}.index span{font-size:17px;line-height:1.4;max-width:40ch}.index a:hover,.index a:focus-visible{background:var(--o)}
 
 .appel{background:var(--o);padding:var(--e) var(--m);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px var(--m);align-items:end}
-.appel h2{font-size:clamp(40px,6.6vw,112px);letter-spacing:-.05em;line-height:.95;grid-row:span 2}.appel p{font-size:19px;max-width:46ch}
+.appel h2{font-size:clamp(40px,6.6vw,112px);letter-spacing:-.05em;line-height:.95;grid-row:span 3}.appel p{font-size:19px;max-width:46ch}
 .bouton,.actions button{display:inline-block;background:var(--n);color:var(--b);border:0;cursor:pointer;font-weight:600;text-decoration:none;padding:14px 22px}.bouton:hover,.actions button:hover{background:var(--b);color:var(--n)}.actions button:hover{background:var(--o)}
 
 .pied{background:var(--n);color:var(--b);padding:clamp(40px,5vw,72px) var(--m)}.pied-haut{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
