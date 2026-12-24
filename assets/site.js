@@ -1,4 +1,6 @@
 (function(){
+/* Si le navigateur garde une ancienne page, on charge la nouvelle (une seule fois par version). */
+try{var mv=document.querySelector('meta[name="version"]');if(mv)fetch("/version.txt",{cache:"no-store"}).then(function(x){return x.ok?x.text():""}).then(function(v){v=v.trim();if(/^\d+$/.test(v)&&+v>+mv.content&&sessionStorage.getItem("version")!==v+location.pathname){sessionStorage.setItem("version",v+location.pathname);return fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})}catch(e){}
 var j=new Date(),p=function(n){return String(n).padStart(2,"0")},auj=j.getFullYear()+"-"+p(j.getMonth()+1)+"-"+p(j.getDate());
 document.querySelectorAll(".agenda").forEach(function(l){var max=+l.dataset.max||999,n=0;l.querySelectorAll("li").forEach(function(li){if(li.dataset.date<auj||n>=max)li.hidden=true;else n++});if(!n){l.hidden=true;var v=l.parentNode.querySelector("[data-vide]");if(v)v.hidden=false}});
 document.querySelectorAll("[data-partage]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],t=document.title.split(" | ")[0];if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}
