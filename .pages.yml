@@ -1,0 +1,167 @@
+media:
+  input: img
+  output: /img
+  categories: [image]
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: _articles
+    filename: "{primary}.md"
+    view:
+      fields: [title, rubrique, date, published]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date de publication
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: Europe/Paris
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: rubrique
+        label: Rubrique
+        type: select
+        required: true
+        default: Archives
+        options:
+          values: [Scène, Artistes, Disques, Machines, Archives, Héritage français]
+      - name: cover
+        label: Image de couverture
+        description: "JPG, 1600 x 900 px, moins de 300 Ko. Vide : un macaron orange s'affiche."
+        type: image
+      - name: cover_credit
+        label: Crédit photo
+        description: "Auteur, lieu, année."
+        type: string
+      - name: cover_alt
+        label: Description de l'image
+        description: "Pour les personnes aveugles : ce qu'on voit, en une phrase."
+        type: string
+      - name: chapo
+        label: Chapô
+        description: "Une ou deux phrases. Affiché à la une, sur Google et dans les partages."
+        type: text
+        required: true
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - name: nom
+            label: Nom
+            type: string
+          - name: url
+            label: Lien
+            type: string
+      - name: published
+        label: En ligne
+        description: "Décoche pour garder l'article en brouillon."
+        type: boolean
+        default: true
+      - name: body
+        label: Texte
+        type: rich-text
+
+  - name: infos
+    label: Infos
+    type: collection
+    path: _infos
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date et heure
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: Europe/Paris
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: cover
+        label: Image (facultatif)
+        type: image
+      - name: source_nom
+        label: Nom de la source
+        type: string
+      - name: source_url
+        label: Lien de la source
+        type: string
+      - name: published
+        label: En ligne
+        description: "Décoche pour garder l'info en brouillon."
+        type: boolean
+        default: true
+      - name: body
+        label: Texte
+        description: "60 à 100 mots."
+        type: rich-text
+
+  - name: agenda
+    label: Agenda
+    type: collection
+    path: _agenda
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, lieu, published]
+      primary: title
+      sort: [date, title]
+      search: [title, artistes, lieu]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Nom de la soirée
+        type: string
+        required: true
+      - name: date
+        label: Date
+        description: "La soirée disparaît du site le lendemain."
+        type: date
+        required: true
+      - name: artistes
+        label: Artistes
+        type: string
+        required: true
+      - name: lieu
+        label: Lieu
+        type: string
+        required: true
+      - name: ville
+        label: Ville
+        type: string
+        default: Paris
+      - name: lien
+        label: Lien de la billetterie
+        type: string
+      - name: published
+        label: En ligne
+        type: boolean
+        default: true
+
+settings:
+  content:
+    merge: true
