@@ -1,8 +1,7 @@
 ---
 layout: default
 ---
-<p class="lede">{{ page.title | escape }}</p>
+<header class="page-tete"><h1>{{ page.title | escape }}</h1>{% if page.chapo %}<p>{{ page.chapo | escape }}</p>{% endif %}</header>
 {% assign liste = site.articles | sort: "date" | reverse %}{% if page.rubrique %}{% assign liste = liste | where: "rubrique", page.rubrique %}{% endif %}
-{% if liste.size > 0 %}<div class="grille">
-{% for a in liste %}{% include carte.html a=a %}
-{% endfor %}</div>{% else %}<p class="vide">Rien ici pour l’instant.</p>{% endif %}
+<section class="bloc">{% if liste.size > 0 %}<div class="rangee">{% for a in liste %}{% include carte.html a=a %}
+{% endfor %}</div>{% else %}<p class="vide">Le premier article arrive. En attendant, <a href="{{ '/articles/' | relative_url }}">lis tous les autres</a> ou <a href="{{ '/contact/' | relative_url }}">propose un sujet</a>.</p>{% endif %}</section>

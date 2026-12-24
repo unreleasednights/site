@@ -1,11 +1,22 @@
 ---
 layout: default
 ---
-<article>
-<header class="art-head">
-<h1>{{ page.title | escape }}</h1>
-<p class="art-meta"><a href="{{ page.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ page.rubrique | escape }}</a> — {% include date.html d=page.date long=true %} — {% include minutes.html t=content %} de lecture</p>
+<article class="article">
+<header class="art-tete">
+<h1>{{ page.title | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</h1>
+<p class="art-chapo">{{ page.chapo | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</p>
+{% assign mots = content | strip_html | number_of_words | plus: 100 | divided_by: 200 %}{% if mots < 1 %}{% assign mots = 1 %}{% endif %}
+<p class="meta"><a href="{{ page.rubrique | slugify: 'latin' | prepend: '/rubrique/' | append: '/' | relative_url }}">{{ page.rubrique | escape }}</a>, {% include date.html d=page.date %}. Par {{ page.auteur | default: "Hatem Soufy" | escape }}. {{ mots }} min de lecture.</p>
 </header>
-{% if page.cover and page.cover != "" %}<img class="art-cover" src="{{ page.cover | relative_url }}" alt="">{% else %}<div class="art-cover" style="height:0"></div>{% endif %}
-<div class="prose">{{ content }}</div>
+<figure class="art-visuel">{% include visuel.html a=page tot=true %}{% if page.cover_credit and page.cover_credit != "" %}<figcaption>{{ page.cover_credit | escape }}</figcaption>{% endif %}</figure>
+<div class="prose">
+{{ content | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}
+{% if page.sources and page.sources.size > 0 %}<aside class="sources"><h2>Sources</h2><ul>{% for s in page.sources %}<li>{% if s.url and s.url != "" %}<a href="{{ s.url | escape }}" target="_blank" rel="noopener">{{ s.nom | default: s.url | escape }}</a>{% else %}{{ s.nom | escape }}{% endif %}</li>{% endfor %}</ul></aside>{% endif %}
+<p class="actions"><button type="button" data-partage>Partager l’article</button><a href="mailto:contact@unreleasednights.com?subject=Une correction : {{ page.title | uri_escape }}">Signaler une erreur</a></p>
+</div>
 </article>
+{% assign autres = site.articles | sort: "date" | reverse %}{% if autres.size > 1 %}
+<section class="bloc"><h2>À lire ensuite</h2><div class="rangee">
+{% assign n = 0 %}{% for a in autres %}{% if a.url != page.url and a.rubrique == page.rubrique and n < 3 %}{% assign n = n | plus: 1 %}{% include carte.html a=a %}{% endif %}{% endfor %}
+{% for a in autres %}{% if a.url != page.url and a.rubrique != page.rubrique and n < 3 %}{% assign n = n | plus: 1 %}{% include carte.html a=a %}{% endif %}{% endfor %}
+</div></section>{% endif %}

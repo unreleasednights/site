@@ -1,0 +1,5 @@
+---
+layout: default
+---
+<header class="page-tete"><h1>{{ page.title | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</h1>{% if page.chapo %}<p>{{ page.chapo | escape | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</p>{% endif %}</header>
+<div class="prose prose--page">{{ content | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: ' ?', '&nbsp;?' | replace: ' !', '&nbsp;!' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}</div>
