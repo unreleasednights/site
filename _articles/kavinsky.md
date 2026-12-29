@@ -2,7 +2,7 @@
 title: "Kavinsky : la double mort d’un mythe"
 date: 2026-12-29T13:07:00+01:00
 rubrique: Artistes
-cover: /img/kavinsky.jpg
+cover: /img/kavinsky-hd.jpg
 cover_alt: "Kavinsky en blouson noir et lunettes de soleil, éclairé en rouge et bleu."
 chapo: "Il est mort deux fois. De la Ferrari Testarossa à « Nightcall », retour sur l’un des personnages les plus singuliers de la musique électronique."
 sources:
