@@ -2,8 +2,8 @@
 title: "Deux casques et vingt ans sans visage"
 date: 2026-12-24T12:00:01+01:00
 rubrique: Héritage français
-cover: /img/daft-punk-casques.jpg
-cover_alt: "Les deux robots de Daft Punk, casques or et argent, vestes à paillettes noires, sur fond bleu."
+cover: /img/daft-punk-casques-hd.jpg
+cover_alt: "Les deux robots de Daft Punk, casques or et argent, vestes à paillettes noires, dans une lumière bleutée."
 chapo: "En refusant d’avoir un visage, Daft Punk a produit l’image la plus reconnaissable de la musique électronique."
 sources:
   - nom: "Vice, « Daft Punk: Birth of Robots »"
