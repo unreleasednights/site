@@ -2,9 +2,8 @@
 title: "Tu as peut-être dansé sur de l’IA cet été"
 date: 2026-12-26T12:00:00+01:00
 rubrique: Scène
-cover: /img/ia-dancefloor.jpg
-cover_credit: "Photo : @luyams_"
-cover_alt: "Un couple enlacé au milieu d’un dancefloor, en noir et blanc."
+cover: /img/ia-dancefloor-hd.jpg
+cover_alt: "Deux personnes chantent face à face au milieu d’une piste de danse, en noir et blanc."
 chapo: "De la UK garage à la house, certains producteurs intègrent déjà l’intelligence artificielle à leur processus de création. Tu saurais la reconnaître en club ?"
 sources:
   - nom: "We Rave You, la réponse de HUGEL sur « Movin’ To The Sun »"
