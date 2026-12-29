@@ -2,9 +2,8 @@
 title: "Pourquoi la croix de Justice est devenue leur troisième membre ?"
 date: 2026-12-27T14:04:50+01:00
 rubrique: Héritage français
-cover: /img/justice-croix.jpg
-cover_credit: "Photos : @natasha.photographs, @djuliaher"
-cover_alt: "Une croix lumineuse blanche dans une fumée rouge, au-dessus des deux membres de Justice sur scène."
+cover: /img/justice-croix-hd.jpg
+cover_alt: "Les deux membres de Justice sur scène, derrière une grande croix lumineuse blanche."
 chapo: "Sur scène, ils sont deux, plus une croix lumineuse. Elle ne joue pas une note, et c’est elle qu’on reconnaît en premier."
 sources:
   - nom: "Jeremy Allen, Eye on Design (AIGA)"

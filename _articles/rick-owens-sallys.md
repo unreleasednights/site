@@ -2,7 +2,7 @@
 title: "Le New York perdu de Rick Owens au Rex"
 date: 2026-12-28T10:06:58+01:00
 rubrique: Archives
-cover: /img/rick-owens-sallys.jpg
+cover: /img/rick-owens-sallys-hd.jpg
 cover_credit: "Photos : Danielle Levitt, @there_is_no_planet_earth"
 cover_alt: "Une femme voilée de blanc, bras écartés, sur fond blanc."
 chapo: "Le Sally’s a fermé en 1997. Rick Owens, lui, n’a jamais oublié ses fins de nuit là-bas."
